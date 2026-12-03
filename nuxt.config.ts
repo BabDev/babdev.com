@@ -24,6 +24,11 @@ export default defineNuxtConfig({
         // GitHub Pages serves `404.html` for every missing URL. Without this it is an empty SPA shell
         // that only shows `error.vue` once JavaScript runs, so crawlers and agents got a blank page.
         prerenderErrorPages: true,
+        // Inline each page's payload in its HTML rather than fetching `_payload.json` on first load. With a
+        // separate request, a renderer that fails to get it (Googlebot's, which fetches subresources apart
+        // from the HTML) falls back to the `/api` routes a static site does not have, and the page renders
+        // as an empty shell that Google folded into the homepage. Navigation still uses `_payload.json`.
+        payloadExtraction: 'client',
     },
 
     nitro: {
