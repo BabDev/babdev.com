@@ -2,10 +2,10 @@
     "name": "babdev.com",
     "type": "module",
     "private": true,
-    "packageManager": "pnpm@11.17.0",
+    "packageManager": "pnpm@12.25.1",
     "engines": {
         "node": ">=26.13.0",
-        "pnpm": ">=11.17.0"
+        "pnpm": ">=12.25.1"
     },
     "scripts": {
         "build": "nuxt build",

@@ -4,7 +4,7 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   vue-demi: true
-# pnpm 11 already defaults to a one-day release age, but Dependabot only reads an explicit
+# pnpm already defaults to a one-day release age, but Dependabot only reads an explicit
 # value here when deciding how far to gate the transitive dependencies it re-resolves.
 minimumReleaseAge: 10080
 overrides:
