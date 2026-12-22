@@ -8,8 +8,14 @@ allowBuilds:
 # value here when deciding how far to gate the transitive dependencies it re-resolves.
 minimumReleaseAge: 10080
 overrides:
-  # fontless@0.2.1 (pinned by @nuxt/fonts 0.14.0) requires esbuild ^0.27.0, which is
-  # affected by GHSA-g7r4-m6w7-qqqr. The app itself is on @nuxt/fonts 1.x, but the old
-  # line still arrives through nuxtseo-devtools-host -> nuxtseo-layer-devtools -> @nuxt/ui,
-  # so force the patched esbuild line and dedupe on it until that chain moves.
-  esbuild@^0.27.0: ^0.28.2
+  # Each of these lifts a transitive dependency past an advisory that its parent's own range blocks.
+  # They are scoped to that parent; drop each one once the parent allows a patched version itself.
+  #
+  # @tailwindcss/typography pins 6.0.10 exactly; 6.1.6 is the patched release in the same major.
+  '@tailwindcss/typography>postcss-selector-parser': ^6.1.6
+  # Reached through nitropack -> archiver. readdir-glob 4 moved to minimatch 11 itself.
+  readdir-glob>minimatch: ^11.0.8
+  # Reached through nitropack -> @vercel/nft, which only reads node-pre-gyp's path helpers. tar 8 drops
+  # the stream API that node-pre-gyp uses to unpack prebuilt binaries, so this would break a package that
+  # installs through node-pre-gyp. None does today, and pnpm would ask before running such a script.
+  '@mapbox/node-pre-gyp>tar': ^8.0.2
