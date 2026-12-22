@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import shiki from '@comark/plugin-shiki'
 import bash from '@shikijs/langs/bash'
 import blade from '@shikijs/langs/blade'
 import css from '@shikijs/langs/css'
@@ -12,7 +13,6 @@ import twig from '@shikijs/langs/twig'
 import xml from '@shikijs/langs/xml'
 import yaml from '@shikijs/langs/yaml'
 import githubLight from '@shikijs/themes/github-light'
-import shiki from 'comark/plugins/shiki'
 import { packages } from '~/data/packages'
 
 const comarkPlugins = [
