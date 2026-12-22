@@ -19,3 +19,6 @@ overrides:
   # the stream API that node-pre-gyp uses to unpack prebuilt binaries, so this would break a package that
   # installs through node-pre-gyp. None does today, and pnpm would ask before running such a script.
   '@mapbox/node-pre-gyp>tar': ^8.0.2
+permissions:
+  '@nuxtjs/sitemap':
+    skills: true
